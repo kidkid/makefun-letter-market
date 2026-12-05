@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letter Market — a word game where letters are stocks</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- Title / how-to-play screen -->
+  <section id="screen-title" class="screen title-screen">
+    <div class="title-card">
+      <p class="kicker">A WORD GAME WHERE</p>
+      <h1>LETTER<br>MARKET</h1>
+      <p class="tagline">Letters are stocks. Buy low, spell high.</p>
+      <div class="ticker-strip" aria-hidden="true">
+        <span>A $2 ▲</span><span>B $4 ▼</span><span>E $2 –</span><span>K $6 ▲</span>
+        <span>M $4 ▲</span><span>Q $10 ▼</span><span>R $2 ▲</span><span>T $2 –</span>
+        <span>X $8 ▲</span><span>Z $10 ▼</span>
+      </div>
+      <ol class="rules">
+        <li><b>Letters are stocks.</b> Every letter has a price that moves each round.</li>
+        <li><b>Buy letters, spell a word, sell it.</b> A word pays its letters' value × a length bonus. One sale a round.</li>
+        <li><b>Turn $120 into $500 in 10 rounds.</b> Letters you sell get pricier — the market remembers.</li>
+      </ol>
+      <p class="controls">Click a letter to buy it · Click your hand to spell · <b>Enter</b> sells the word ·
+        <b>N</b> next round · <b>H</b> hint ($5) · <b>Backspace</b> takes a letter back</p>
+      <button id="start-btn" class="big-btn">▶&nbsp; START TRADING</button>
+      <p class="footnote">No sign-up, no network — the whole market runs in this page.</p>
+    </div>
+  </section>
+
+  <!-- Game screen -->
+  <section id="screen-game" class="screen" style="display:none">
+    <header class="topbar">
+      <div class="brand">LETTER MARKET</div>
+      <div class="stats">
+        <div class="stat"><span class="stat-label">CASH</span><span id="stat-cash" class="stat-value">$120.00</span></div>
+        <div class="stat"><span class="stat-label">NET WORTH</span><span id="stat-worth" class="stat-value">$120.00</span></div>
+        <div class="stat"><span class="stat-label">ROUND</span><span id="stat-round" class="stat-value">1 / 10</span></div>
+        <div class="stat"><span class="stat-label">STREAK</span><span id="stat-streak" class="stat-value">—</span></div>
+      </div>
+      <div class="goal">
+        <span class="stat-label">GOAL $500</span>
+        <div class="goal-bar"><div id="goal-fill"></div></div>
+        <span id="goal-label" class="goal-label">$120.00 of $500.00</span>
+      </div>
+      <button id="howto-btn" class="small-btn">HOW TO PLAY</button>
+    </header>
+
+    <div id="howto-panel" class="howto">
+      <b>How to play:</b> ① Letters are stocks — prices move every round.
+      ② Buy letters, spell one word a round, sell it for its letters' value × a length bonus.
+      ③ Turn $120 into $500 in 10 rounds. Sold letters get pricier.
+      Click a market letter to buy · click your hand to spell · Enter sells · N next round · H hint ($5).
+    </div>
+
+    <p id="message" class="message"></p>
+    <div id="sale-banner" class="sale-banner" style="display:none"></div>
+
+    <div class="columns">
+      <div class="col market-col">
+        <h2>THE MARKET <span class="hint-text">— click a letter to buy it</span></h2>
+        <div id="market-board" class="market-board"></div>
+        <p class="col-note">▲ price rose this round · ▼ price fell · rare letters cost more</p>
+      </div>
+
+      <div class="col play-col">
+        <h2>YOUR HAND <span id="hand-value" class="hint-text"></span></h2>
+        <div id="hand" class="hand"></div>
+        <p id="hand-empty" class="empty-note">Your hand is empty — buy letters from the market.</p>
+        <button id="sellback-btn" class="small-btn">SELL BACK MODE: OFF</button>
+
+        <h2>YOUR WORD</h2>
+        <div id="word-tray" class="word-tray"></div>
+        <p id="word-empty" class="empty-note">Click your hand letters — or type — to spell a word.</p>
+        <p id="word-value" class="word-value"></p>
+        <div class="word-actions">
+          <button id="sell-word" class="big-btn">SELL WORD ⏎</button>
+          <button id="clear-word" class="small-btn">CLEAR</button>
+        </div>
+
+        <div class="round-actions">
+          <button id="hint-btn" class="small-btn">HINT ($5) — H</button>
+          <button id="next-round" class="big-btn secondary">NEXT ROUND (N)</button>
+        </div>
+        <p id="hint-text" class="hint-text"></p>
+
+        <h2>MARKET LOG</h2>
+        <ul id="log" class="log"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- End screen -->
+  <section id="screen-over" class="screen title-screen" style="display:none">
+    <div class="title-card">
+      <p class="kicker">AFTER 10 ROUNDS</p>
+      <div id="over-trophy" class="trophy">🏆</div>
+      <h1 id="over-title">MARKET MASTER</h1>
+      <p class="final-worth">Net worth: <b id="over-worth">$0.00</b></p>
+      <p id="over-goal" class="tagline"></p>
+      <p id="over-best" class="tagline"></p>
+      <p id="over-words" class="tagline"></p>
+      <button id="again-btn" class="big-btn">↻&nbsp; TRADE AGAIN</button>
+      <p class="footnote">Same market, new luck — prices reset every game.</p>
+    </div>
+  </section>
+
+</main>
+<script type="module">
+  import { boot } from './game.js';
+  boot();
+</script>
+</body>
+</html>
